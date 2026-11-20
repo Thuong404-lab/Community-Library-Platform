@@ -41,7 +41,7 @@ services:
   # 3. Identity Service (Spring Boot)
   identity-service:
     build:
-      context: ./identity-service
+      context: ./backend/identity-service
       dockerfile: Dockerfile
     container_name: identity-service
     restart: always
@@ -60,7 +60,7 @@ services:
   # 4. Profile Service (Sau này khi bạn tạo code cho profile-service thì mở comment khối này ra)
   # profile-service:
   #   build:
-  #     context: ./profile-service
+  #     context: ./backend/profile-service
   #     dockerfile: Dockerfile
   #   container_name: profile-service
   #   restart: always
