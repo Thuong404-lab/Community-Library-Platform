@@ -2,13 +2,13 @@ package com.devon.identity.service;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.devon.identity.dto.request.PermissionRequest;
 import com.devon.identity.dto.response.PermissionResponse;
 import com.devon.identity.entity.Permission;
-import com.devon.identity.repository.PermissionRepository;
-import org.springframework.stereotype.Service;
-
 import com.devon.identity.mapper.PermissionMapper;
+import com.devon.identity.repository.PermissionRepository;
 
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

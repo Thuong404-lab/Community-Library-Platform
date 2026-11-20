@@ -2,8 +2,9 @@ package com.devon.identity.dto.request;
 
 import java.time.LocalDate;
 
-import com.devon.identity.validator.DobConstraint;
 import jakarta.validation.constraints.Size;
+
+import com.devon.identity.validator.DobConstraint;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;

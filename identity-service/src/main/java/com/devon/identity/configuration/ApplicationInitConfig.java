@@ -2,8 +2,6 @@ package com.devon.identity.configuration;
 
 import java.util.HashSet;
 
-import com.devon.identity.repository.RoleRepository;
-import com.devon.identity.repository.UserRepository;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
@@ -13,6 +11,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.devon.identity.constant.PredefinedRole;
 import com.devon.identity.entity.Role;
 import com.devon.identity.entity.User;
+import com.devon.identity.repository.RoleRepository;
+import com.devon.identity.repository.UserRepository;
 
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

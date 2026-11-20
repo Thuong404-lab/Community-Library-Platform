@@ -3,6 +3,11 @@ package com.devon.identity.service;
 import java.util.HashSet;
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
 import com.devon.identity.constant.PredefinedRole;
 import com.devon.identity.dto.request.UserCreationRequest;
 import com.devon.identity.dto.request.UserUpdateRequest;
@@ -14,10 +19,6 @@ import com.devon.identity.exception.ErrorCode;
 import com.devon.identity.mapper.UserMapper;
 import com.devon.identity.repository.RoleRepository;
 import com.devon.identity.repository.UserRepository;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
 
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

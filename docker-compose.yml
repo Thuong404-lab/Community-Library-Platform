@@ -1,0 +1,84 @@
+name: bookteria-platform
+
+services:
+  # 1. Database MySQL (Dành riêng cho Identity Service)
+  mysql:
+    image: mysql:8.0
+    container_name: bookteria-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./deploy/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p123456"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    networks:
+      - bookteria-network
+
+  # 2. Database Neo4j (Dành riêng cho Profile Service - Graph Database)
+  neo4j:
+    image: neo4j:latest
+    container_name: bookteria-neo4j
+    restart: always
+    environment:
+      # User mặc định: neo4j / Mật khẩu (tối thiểu 8 ký tự): 12345678
+      - NEO4J_AUTH=neo4j/12345678
+    ports:
+      - "7474:7474"   # Giao diện trực quan Web Browser (http://localhost:7474)
+      - "7687:7687"   # Cổng Bolt Protocol để Spring Data Neo4j kết nối
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - bookteria-network
+
+  # 3. Identity Service (Spring Boot)
+  identity-service:
+    build:
+      context: ./identity-service
+      dockerfile: Dockerfile
+    container_name: identity-service
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/bookteria_identity?createDatabaseIfNotExist=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=123456
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - bookteria-network
+
+  # 4. Profile Service (Sau này khi bạn tạo code cho profile-service thì mở comment khối này ra)
+  # profile-service:
+  #   build:
+  #     context: ./profile-service
+  #     dockerfile: Dockerfile
+  #   container_name: profile-service
+  #   restart: always
+  #   ports:
+  #     - "8081:8080"
+  #   environment:
+  #     - SPRING_NEO4J_URI=bolt://neo4j:7687
+  #     - SPRING_NEO4J_AUTHENTICATION_USERNAME=neo4j
+  #     - SPRING_NEO4J_AUTHENTICATION_PASSWORD=12345678
+  #   depends_on:
+  #     - neo4j
+  #   networks:
+  #     - bookteria-network
+
+volumes:
+  mysql_data:
+  neo4j_data:
+
+networks:
+  bookteria-network:
+    driver: bridge

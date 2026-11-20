@@ -1,10 +1,10 @@
 package com.devon.identity.mapper;
 
-import com.devon.identity.dto.request.RoleRequest;
-import com.devon.identity.dto.response.RoleResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import com.devon.identity.dto.request.RoleRequest;
+import com.devon.identity.dto.response.RoleResponse;
 import com.devon.identity.entity.Role;
 
 @Mapper(componentModel = "spring")
