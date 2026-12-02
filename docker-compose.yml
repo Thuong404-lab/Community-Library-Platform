@@ -5,7 +5,6 @@ services:
   mysql:
     image: mysql:8.0
     container_name: bookteria-mysql
-    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: "123456"
     ports:
@@ -26,7 +25,6 @@ services:
   neo4j:
     image: neo4j:latest
     container_name: bookteria-neo4j
-    restart: always
     environment:
       # User mặc định: neo4j / Mật khẩu (tối thiểu 8 ký tự): 12345678
       - NEO4J_AUTH=neo4j/12345678
@@ -44,7 +42,6 @@ services:
       context: ./backend/identity-service
       dockerfile: Dockerfile
     container_name: identity-service
-    restart: always
     ports:
       - "8080:8080"
     environment:
@@ -63,7 +60,6 @@ services:
   #     context: ./backend/profile-service
   #     dockerfile: Dockerfile
   #   container_name: profile-service
-  #   restart: always
   #   ports:
   #     - "8081:8080"
   #   environment:
