@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
-import com.devon.identity.dto.request.ApiResponse;
+import com.devon.identity.dto.response.ApiResponse;
 import com.devon.identity.dto.request.RoleRequest;
 import com.devon.identity.dto.response.RoleResponse;
 import com.devon.identity.service.RoleService;

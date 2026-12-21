@@ -1,4 +1,4 @@
-package com.devon.identity.dto.request;
+package com.devon.profile.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 

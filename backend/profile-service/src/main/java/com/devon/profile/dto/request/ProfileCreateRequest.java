@@ -1,0 +1,21 @@
+package com.devon.profile.dto.request;
+
+import java.time.LocalDate;
+
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class ProfileCreateRequest {
+    String userId;
+    String firstName;
+    LocalDate dob;
+    String address;
+    String username;
+    String email;
+    // String avatarURL;
+}

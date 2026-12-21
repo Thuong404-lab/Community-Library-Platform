@@ -6,7 +6,7 @@ import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
 
-import com.devon.identity.dto.request.ApiResponse;
+import com.devon.identity.dto.response.ApiResponse;
 import com.devon.identity.dto.request.UserCreationRequest;
 import com.devon.identity.dto.request.UserUpdateRequest;
 import com.devon.identity.dto.response.UserResponse;

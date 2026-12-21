@@ -28,6 +28,7 @@ services:
     environment:
       # User mặc định: neo4j / Mật khẩu (tối thiểu 8 ký tự): 12345678
       - NEO4J_AUTH=neo4j/12345678
+      - NEO4J_server_config_strict__validation_enabled=false
     ports:
       - "7474:7474"   # Giao diện trực quan Web Browser (http://localhost:7474)
       - "7687:7687"   # Cổng Bolt Protocol để Spring Data Neo4j kết nối
