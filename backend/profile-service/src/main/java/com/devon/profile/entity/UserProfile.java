@@ -1,4 +1,4 @@
-package entity;
+package com.devon.profile.entity;
 
 import java.time.LocalDate;
 

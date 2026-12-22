@@ -6,9 +6,9 @@ import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
 
-import com.devon.identity.dto.response.ApiResponse;
 import com.devon.identity.dto.request.UserCreationRequest;
 import com.devon.identity.dto.request.UserUpdateRequest;
+import com.devon.identity.dto.response.ApiResponse;
 import com.devon.identity.dto.response.UserResponse;
 import com.devon.identity.service.UserService;
 
@@ -25,7 +25,7 @@ import lombok.extern.slf4j.Slf4j;
 public class UserController {
     UserService userService;
 
-    @PostMapping
+    @PostMapping("/registration")
     ApiResponse<UserResponse> createUser(@RequestBody @Valid UserCreationRequest request) {
         return ApiResponse.<UserResponse>builder()
                 .result(userService.createUser(request))

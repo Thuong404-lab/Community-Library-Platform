@@ -10,7 +10,7 @@ import com.devon.profile.mapper.UserProfileMapper;
 import com.devon.profile.repository.UserProfileRepository;
 import com.devon.profile.service.UserProfileSevice;
 
-import entity.UserProfile;
+import com.devon.profile.entity.UserProfile;
 import lombok.RequiredArgsConstructor;
 
 @Service

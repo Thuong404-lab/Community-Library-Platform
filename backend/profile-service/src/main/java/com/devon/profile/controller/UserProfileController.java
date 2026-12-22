@@ -22,6 +22,7 @@ public class UserProfileController {
 
     private final UserProfileSevice userProfileSevice;
 
+    // Create profile user
     @PostMapping("/users")
     public ApiResponse<UserProfileReponse> createProfile(@RequestBody ProfileCreateRequest profileCreateRequest) {
         return ApiResponse.<UserProfileReponse>builder()
@@ -30,14 +31,15 @@ public class UserProfileController {
                 .build();
     }
 
+
+    // Seacrch user by Id
     @GetMapping("/users/{userId}")
     public ApiResponse<UserProfileReponse> getAllProfile(@PathVariable String userId) {
         return ApiResponse.<UserProfileReponse>builder()
                 .message("Create profile successfuly")
                 .result(userProfileSevice.getUserProfileByUserId(userId))
                 .build();
-    }
-
+    }    // Search user all
     @GetMapping("/users")
     public ApiResponse<List<UserProfileReponse>> getAllProfile() {
         return ApiResponse.<List<UserProfileReponse>>builder()

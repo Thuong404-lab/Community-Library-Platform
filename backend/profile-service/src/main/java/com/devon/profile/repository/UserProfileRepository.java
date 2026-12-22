@@ -2,7 +2,7 @@ package com.devon.profile.repository;
 
 import org.springframework.data.neo4j.repository.Neo4jRepository;
 
-import entity.UserProfile;
+import com.devon.profile.entity.UserProfile;
 
 import java.util.Optional;
 
