@@ -1,17 +1,15 @@
 package com.devon.profile.service.impl;
 
-import java.util.List;
-
-import org.springframework.stereotype.Service;
-
 import com.devon.profile.dto.request.ProfileCreateRequest;
 import com.devon.profile.dto.response.UserProfileReponse;
+import com.devon.profile.entity.UserProfile;
 import com.devon.profile.mapper.UserProfileMapper;
 import com.devon.profile.repository.UserProfileRepository;
 import com.devon.profile.service.UserProfileSevice;
-
-import com.devon.profile.entity.UserProfile;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -42,5 +40,11 @@ public class UserProfileSeviceImpl implements UserProfileSevice {
         UserProfile userProfile = userProfileRepository.findByUserId(userId)
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
         return userProfileMapper.toUserProfileReponse(userProfile);
+    }
+
+    @Override
+    public void deleteProfileByUserId(String userId) {
+       userProfileRepository.findByUserId(userId)
+                .ifPresent(userProfileRepository::delete);
     }
 }

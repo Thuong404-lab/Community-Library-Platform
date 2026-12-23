@@ -21,9 +21,9 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RoleService {
-    RoleRepository roleRepository;
-    PermissionRepository permissionRepository;
-    RoleMapper roleMapper;
+    final RoleRepository roleRepository;
+    final PermissionRepository permissionRepository;
+    final RoleMapper roleMapper;
 
     public RoleResponse create(RoleRequest request) {
         var role = roleMapper.toRole(request);

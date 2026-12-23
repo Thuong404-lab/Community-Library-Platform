@@ -47,4 +47,13 @@ public class UserProfileController {
                 .result(userProfileSevice.getAllProfile())
                 .build();
     }
+
+    @DeleteMapping("/users/{userId}")
+    public ApiResponse<String> deleteProfile(@PathVariable String userId) {
+        userProfileSevice.deleteProfileByUserId(userId);
+        return ApiResponse.<String>builder()
+                .message("Delete profile successfully")
+                .result("Profile has been deleted")
+                .build();
+    }
 }

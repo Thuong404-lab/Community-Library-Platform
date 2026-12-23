@@ -32,12 +32,12 @@ import lombok.extern.slf4j.Slf4j;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @Slf4j
 public class UserService {
-    private final UserRepository userRepository;
-    private final RoleRepository roleRepository;
-    private final UserMapper userMapper;
-    private final PasswordEncoder passwordEncoder;
-    private final ProfileClient profileClient;
-    private final ProfileMapper profileMapper;
+    final UserRepository userRepository;
+    final RoleRepository roleRepository;
+    final UserMapper userMapper;
+    final PasswordEncoder passwordEncoder;
+    final ProfileClient profileClient;
+    final ProfileMapper profileMapper;
 
     public UserResponse createUser(UserCreationRequest request) {
         if (userRepository.existsByUsername(request.getUsername())) throw new AppException(ErrorCode.USER_EXISTED);
@@ -82,6 +82,10 @@ public class UserService {
 
     @PreAuthorize("hasRole('ADMIN')")
     public void deleteUser(String userId) {
+        if (!userRepository.existsById(userId)) {
+            throw new AppException(ErrorCode.USER_NOT_EXISTED);
+        }
+        profileClient.deleteProfile(userId);
         userRepository.deleteById(userId);
     }
 

@@ -11,4 +11,6 @@ public interface UserProfileSevice {
     List<UserProfileReponse> getAllProfile();
 
     UserProfileReponse getUserProfileByUserId(String userId);
+
+    void deleteProfileByUserId(String userId);
 }
