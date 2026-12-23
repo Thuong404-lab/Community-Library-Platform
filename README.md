@@ -40,7 +40,7 @@ Xây dựng theo kiến trúc **Microservices** hướng sự kiện (Event-Driv
 
 ---
 
-## Event-Driven (Apache Kafka)
+## Event-Driven (Apache Kafka) *(Dự kiến)*
 
 Giao tiếp bất đồng bộ giúp tách rời các dịch vụ và xử lý sự kiện:
 
@@ -53,7 +53,7 @@ Giao tiếp bất đồng bộ giúp tách rời các dịch vụ và xử lý s
 
 ---
 
-## DevOps & Giám sát
+## DevOps & Giám sát *(Dự kiến)*
 
 | Nhóm | Công nghệ |
 | :--- | :--- |
